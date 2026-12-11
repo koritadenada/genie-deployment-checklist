@@ -616,7 +616,7 @@ Use the minimum-privilege identity model for each integration.
 <h3>6.4 Environment Promotion</h3>
 <p>For enterprise deployments, keep promotion explicit and repeatable:</p>
 <ul><li>
-Use the Genie Agents management APIs to move agent configuration between environments. If you already standardise delivery with <a href="https://docs.databricks.com/aws/en/dev-tools/bundles/">Declarative Automation Bundles</a> (previously Databricks Asset Bundles), keep the surrounding deployment workflow in the same promotion pipeline. Bundles support Genie Agents natively: the <code>genie_spaces</code> resource (Databricks CLI 1.3.0 or later, direct deployment engine) deploys an agent defined in Git, inline in YAML so that bundle variables can point it at each environment's catalog, and <code>databricks bundle generate genie-space</code> exports an agent built in the UI. See <a href="https://docs.databricks.com/aws/en/dev-tools/bundles/resources#genie_space">genie_space resource</a> and the <a href="https://github.com/koritadenada/genie-agents-ci-cd">Genie Agents CI/CD repository</a> (dev, staging and prod with a benchmark gate). The management APIs remain available for custom pipelines.
+Use the Genie Agents management APIs to move agent configuration between environments. If you already standardise delivery with <a href="https://docs.databricks.com/aws/en/dev-tools/bundles/">Declarative Automation Bundles</a> (previously Databricks Asset Bundles), keep the surrounding deployment workflow in the same promotion pipeline. Bundles support Genie Agents natively: the <code>genie_spaces</code> resource (Databricks CLI 1.3.0 or later, direct deployment engine) deploys an agent defined in Git, inline in YAML so that bundle variables can point it at each environment's catalog, and <code>databricks bundle generate genie-space</code> exports an agent built in the UI. See <a href="https://docs.databricks.com/aws/en/dev-tools/bundles/resources#genie_space">genie_space resource</a> and the <a href="https://github.com/koritadenada/genie-agents-ci-cd">Genie Agents CI/CD repository</a> (dev, a release candidate on prod data and prod, with a benchmark gate). The management APIs remain available for custom pipelines.
 </li><li>Maintain separate catalogues for dev, staging, and production data.
 </li><li>Re-run benchmarks before every promotion.
 </li></ul>
@@ -819,6 +819,22 @@ Use the Genie Agents management APIs to move agent configuration between environ
   .dec .fail { background:var(--lava); color:#fff; font-weight:700; font-size:14px; padding:4px 12px; border-radius:999px; letter-spacing:.04em; }
   .loopnote { position:absolute; font-size:12.5px; color:var(--muted); }
   .loopnote b { color:var(--navy); }
+  /* components view */
+  .zone { position:absolute; border:1.5px dashed var(--line2); border-radius:18px; background:#FCFDFD; }
+  .zone.dbx { border-color:#F7B4AA; background:#FFFBFA; }
+  .zone.gh { border-color:#9FB2BA; background:#F8FAFB; }
+  .zone .zl { position:absolute; top:-12px; left:18px; background:#fff; padding:2px 10px; border-radius:999px; font-size:11.5px;
+    font-weight:700; letter-spacing:.07em; text-transform:uppercase; border:1px solid var(--line); }
+  .zone.dbx .zl { color:var(--lava); border-color:#F7B4AA; } .zone.gh .zl { color:var(--navy); border-color:#9FB2BA; }
+  .zone .zn { position:absolute; top:-10px; right:18px; background:#fff; padding:1px 8px; font-size:11.5px; color:var(--muted); }
+  .cmp { padding:14px 14px; gap:10px; align-items:flex-start; }
+  .cmp .ico { flex:0 0 34px; width:34px; height:34px; } .cmp .ico svg { width:34px; height:34px; }
+  .cmp .name { font-size:14px; } .cmp .desc { font-size:12px; }
+  .cmp code { font-family:ui-monospace,Menlo,monospace; font-size:11px; color:var(--navy); }
+  .sb { position:absolute; left:12px; top:-12px; font-size:11px; font-weight:700; padding:3px 8px; border-radius:999px;
+    background:var(--lava); color:#fff; letter-spacing:.02em; }
+  .chip .ki { display:inline-block; width:16px; height:16px; vertical-align:-3px; margin-right:6px; }
+  .chip .ki svg { width:16px; height:16px; }
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -833,20 +849,22 @@ Use the Genie Agents management APIs to move agent configuration between environ
     &lt;div class=&quot;pills&quot;&gt;
       &lt;div class=&quot;pill&quot; data-p=&quot;0&quot;&gt;&lt;b&gt;&amp;#8635;&lt;/b&gt;Overview&lt;/div&gt;
       &lt;div class=&quot;pill&quot; data-p=&quot;1&quot;&gt;&lt;b&gt;1&lt;/b&gt;Pull request&lt;/div&gt;
-      &lt;div class=&quot;pill&quot; data-p=&quot;2&quot;&gt;&lt;b&gt;2&lt;/b&gt;Release to staging&lt;/div&gt;
-      &lt;div class=&quot;pill&quot; data-p=&quot;3&quot;&gt;&lt;b&gt;2b&lt;/b&gt;Benchmark gate&lt;/div&gt;
-      &lt;div class=&quot;pill&quot; data-p=&quot;4&quot;&gt;&lt;b&gt;3&lt;/b&gt;Promote to prod&lt;/div&gt;
+      &lt;div class=&quot;pill&quot; data-p=&quot;2&quot;&gt;&lt;b&gt;2&lt;/b&gt;Staging (optional)&lt;/div&gt;
+      &lt;div class=&quot;pill&quot; data-p=&quot;3&quot;&gt;&lt;b&gt;3&lt;/b&gt;Promote to prod&lt;/div&gt;
+      &lt;div class=&quot;pill&quot; data-p=&quot;4&quot;&gt;&lt;b&gt;4&lt;/b&gt;Benchmark gate&lt;/div&gt;
+      &lt;div class=&quot;pill&quot; data-p=&quot;5&quot;&gt;&lt;b&gt;5&lt;/b&gt;Components&lt;/div&gt;
     &lt;/div&gt;
   &lt;/div&gt;
 
   &lt;!-- ============ OVERVIEW ============ --&gt;
   &lt;section class=&quot;scene&quot; data-scene=&quot;0&quot; data-dur=&quot;9000&quot;&gt;
-    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;The pipeline&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Every change: dev, then staging, then prod&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;The pipeline&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Every change: dev, then a candidate on prod data, then prod&lt;/div&gt;&lt;/div&gt;
     &lt;svg class=&quot;wires&quot; viewBox=&quot;0 0 1280 720&quot;&gt;
       &lt;path id=&quot;o1&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 400 345 L 460 345&quot; data-t=&quot;1100&quot;/&gt;
       &lt;path id=&quot;o2&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 820 345 L 880 345&quot; data-t=&quot;2000&quot;/&gt;
       &lt;text class=&quot;wlabel&quot; x=&quot;430&quot; y=&quot;333&quot; text-anchor=&quot;middle&quot; data-t=&quot;1100&quot;&gt;merge&lt;/text&gt;
-      &lt;text class=&quot;wlabel&quot; x=&quot;850&quot; y=&quot;333&quot; text-anchor=&quot;middle&quot; data-t=&quot;2000&quot;&gt;pass&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;640&quot; y=&quot;530&quot; text-anchor=&quot;middle&quot; data-t=&quot;2400&quot;&gt;Staging off: a merge goes straight to the release candidate&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;850&quot; y=&quot;333&quot; text-anchor=&quot;middle&quot; data-t=&quot;2000&quot;&gt;then&lt;/text&gt;
       &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;1400&quot;&gt;&lt;animateMotion dur=&quot;1.0s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#o1&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
       &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;2300&quot;&gt;&lt;animateMotion dur=&quot;1.0s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#o2&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
     &lt;/svg&gt;
@@ -866,7 +884,7 @@ Use the Genie Agents management APIs to move agent configuration between environ
         &lt;div&gt;&lt;span&gt;Benchmark gate&lt;/span&gt;&lt;b class=&quot;always&quot;&gt;required check&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;/div&gt;
     &lt;div class=&quot;blk rev&quot; data-t=&quot;1200&quot; data-go=&quot;2&quot; style=&quot;left:460px&quot;&gt;
-      &lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;bt&quot;&gt;Release to staging&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;On merge: deploy exactly the plan, then gate&lt;/div&gt;
+      &lt;div class=&quot;num&quot;&gt;2&lt;/div&gt;&lt;div class=&quot;bt&quot;&gt;Staging &lt;span style=&quot;font-size:13px;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 8px;vertical-align:3px&quot;&gt;optional, off by default&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;For data changes, or when policy needs it&lt;/div&gt;
       &lt;div class=&quot;icons&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M320 48V128H400Z&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;200&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;262&quot; width=&quot;160&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;324&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;386&quot; width=&quot;120&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
 &lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
 &lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
@@ -880,17 +898,20 @@ Use the Genie Agents management APIs to move agent configuration between environ
         &lt;div&gt;&lt;span&gt;Benchmark gate&lt;/span&gt;&lt;b class=&quot;always&quot;&gt;above 80% or stop&lt;/b&gt;&lt;/div&gt;
         &lt;div&gt;&lt;span&gt;On failure&lt;/span&gt;&lt;b&gt;reasons + email&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;/div&gt;
-    &lt;div class=&quot;blk rev&quot; data-t=&quot;2100&quot; data-go=&quot;4&quot; style=&quot;left:880px&quot;&gt;
-      &lt;div class=&quot;num&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;bt&quot;&gt;Promote to prod&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;Only when the staging gate passed&lt;/div&gt;
-      &lt;div class=&quot;icons&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M320 48V128H400Z&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;200&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;262&quot; width=&quot;160&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;324&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;386&quot; width=&quot;120&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+    &lt;div class=&quot;blk rev&quot; data-t=&quot;2100&quot; data-go=&quot;3&quot; style=&quot;left:880px&quot;&gt;
+      &lt;div class=&quot;num&quot;&gt;3&lt;/div&gt;&lt;div class=&quot;bt&quot;&gt;Promote to prod&lt;/div&gt;&lt;div class=&quot;bd&quot;&gt;Test a release candidate on prod data first&lt;/div&gt;
+      &lt;div class=&quot;icons&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
 &lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
 &lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
 &lt;path d=&quot;M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;/svg&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z&quot; fill=&quot;#FF5F46&quot;/&gt;
 &lt;/svg&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;96&quot; y=&quot;56&quot; width=&quot;320&quot; height=&quot;400&quot; rx=&quot;32&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M150 170L190 210L262 138&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;160&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M160 300L220 360M220 300L160 360&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;318&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;
       &lt;div class=&quot;run&quot;&gt;&lt;div class=&quot;lbl&quot;&gt;What runs&lt;/div&gt;
-        &lt;div&gt;&lt;span&gt;Plan, then deploy the plan&lt;/span&gt;&lt;b&gt;main branch only&lt;/b&gt;&lt;/div&gt;
-        &lt;div&gt;&lt;span&gt;Check on prod data&lt;/span&gt;&lt;b&gt;after deploy&lt;/b&gt;&lt;/div&gt;
-        &lt;div&gt;&lt;span&gt;Benchmarks&lt;/span&gt;&lt;b&gt;on demand&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Release candidate&lt;/span&gt;&lt;b&gt;prod data, owners only&lt;/b&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Benchmark gate&lt;/span&gt;&lt;b class=&quot;always&quot;&gt;above 80% or stop&lt;/b&gt;&lt;/div&gt;
+        &lt;div&gt;&lt;span&gt;Update the prod agent&lt;/span&gt;&lt;b&gt;in place&lt;/b&gt;&lt;/div&gt;&lt;/div&gt;
     &lt;/div&gt;
   &lt;/section&gt;
 
@@ -933,7 +954,7 @@ Use the Genie Agents management APIs to move agent configuration between environ
 
   &lt;!-- ============ PART 2: RELEASE TO STAGING ============ --&gt;
   &lt;section class=&quot;scene&quot; data-scene=&quot;2&quot; data-dur=&quot;11500&quot;&gt;
-    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 2&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Release to staging: deploy the plan, then gate&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 2, optional&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Staging: deploy the plan, then gate&lt;/div&gt;&lt;/div&gt;
     &lt;svg class=&quot;wires&quot; viewBox=&quot;0 0 1280 720&quot;&gt;
       &lt;path id=&quot;b1&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 230 346 L 262 346&quot; data-t=&quot;900&quot;/&gt;
       &lt;path id=&quot;b2&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 452 346 L 484 346&quot; data-t=&quot;2400&quot;/&gt;
@@ -970,9 +991,56 @@ Use the Genie Agents management APIs to move agent configuration between environ
     &lt;div class=&quot;chip rev&quot; data-t=&quot;7600&quot; style=&quot;left:994px;top:528px&quot;&gt;real run: &lt;code&gt;16/20 = 80%&lt;/code&gt;, not above&lt;/div&gt;
   &lt;/section&gt;
 
-  &lt;!-- ============ PART 2b: THE BENCHMARK GATE (ZOOM-IN) ============ --&gt;
-  &lt;section class=&quot;scene&quot; data-scene=&quot;2b&quot; data-dur=&quot;13500&quot;&gt;
-    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 2b&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;The benchmark gate, step by step&lt;/div&gt;&lt;/div&gt;
+  &lt;!-- ============ PART 3: PROMOTE TO PROD ============ --&gt;
+  &lt;section class=&quot;scene&quot; data-scene=&quot;3&quot; data-dur=&quot;12500&quot;&gt;
+    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 3&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Promote to prod: test a candidate on prod data, then update&lt;/div&gt;&lt;/div&gt;
+    &lt;svg class=&quot;wires&quot; viewBox=&quot;0 0 1280 720&quot;&gt;
+      &lt;path id=&quot;c1&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 230 346 L 262 346&quot; data-t=&quot;900&quot;/&gt;
+      &lt;path id=&quot;c2&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 452 346 L 484 346&quot; data-t=&quot;2400&quot;/&gt;
+      &lt;path id=&quot;c3&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 674 330 C 720 330, 726 234, 772 234&quot; data-t=&quot;4000&quot;/&gt;
+      &lt;path id=&quot;c4&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 972 234 L 1018 234&quot; data-t=&quot;5600&quot;/&gt;
+      &lt;path id=&quot;c5&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 674 362 C 720 362, 726 478, 772 478&quot; data-t=&quot;7200&quot;/&gt;
+      &lt;path id=&quot;c6&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 1129 420 L 1129 292&quot; data-t=&quot;8800&quot;/&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;690&quot; y=&quot;226&quot; data-t=&quot;4100&quot;&gt;above 80%&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;682&quot; y=&quot;520&quot; data-t=&quot;7300&quot;&gt;80% or less&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;1141&quot; y=&quot;362&quot; data-t=&quot;8900&quot;&gt;any time&lt;/text&gt;
+      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;2700&quot;&gt;&lt;animateMotion dur=&quot;1.0s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#c2&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
+      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;7500&quot;&gt;&lt;animateMotion dur=&quot;1.3s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#c5&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
+    &lt;/svg&gt;
+    &lt;div class=&quot;node ext rev&quot; data-t=&quot;300&quot; style=&quot;left:40px;top:288px;width:190px;height:116px&quot;&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;176&quot; y=&quot;176&quot; width=&quot;160&quot; height=&quot;160&quot; rx=&quot;24&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;path d=&quot;M96 256C96 168 168 96 256 96C318 96 372 132 398 184&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M416 256C416 344 344 416 256 416C194 416 140 380 114 328&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M408 120V196H332&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M104 392V316H180&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Merge to main&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Or the staging gate passed, if staging is on&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node db rev&quot; data-t=&quot;1000&quot; style=&quot;left:262px;top:288px;width:190px;height:116px&quot;&gt;
+      &lt;span class=&quot;badge&quot;&gt;prod data&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Release candidate&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Second agent on prod data, owners only&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node hero rev&quot; data-t=&quot;2500&quot; style=&quot;left:484px;top:288px;width:190px;height:116px&quot;&gt;
+      &lt;span class=&quot;badge on&quot;&gt;gate&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Benchmark gate&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Every question, on the candidate&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node db rev&quot; data-t=&quot;4100&quot; style=&quot;left:772px;top:176px;width:200px;height:116px&quot;&gt;
+      &lt;span class=&quot;badge on&quot;&gt;protected&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M320 48V128H400Z&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;200&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;262&quot; width=&quot;160&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;324&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;386&quot; width=&quot;120&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Update prod agent&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Plan, deploy: same agent, link and history&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node hero rev&quot; data-t=&quot;5700&quot; style=&quot;left:1018px;top:176px;width:222px;height:116px&quot;&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Prod agent&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Users ask it; benchmarks re-checked after the update&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node bad rev&quot; data-t=&quot;7300&quot; style=&quot;left:772px;top:420px;width:200px;height:116px&quot;&gt;
+      &lt;div class=&quot;ico mail&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;2&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;M4 7l8 6 8-6&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Prod untouched&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Team emailed; candidate kept to debug&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;chip rev&quot; data-t=&quot;7600&quot; style=&quot;left:772px;top:552px&quot;&gt;real run: &lt;code&gt;7/20 = 35%&lt;/code&gt;, stopped&lt;/div&gt;
+    &lt;div class=&quot;node ext rev&quot; data-t=&quot;8900&quot; style=&quot;left:1018px;top:420px;width:222px;height:116px&quot;&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;176&quot; y=&quot;176&quot; width=&quot;160&quot; height=&quot;160&quot; rx=&quot;24&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;path d=&quot;M96 256C96 168 168 96 256 96C318 96 372 132 398 184&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M416 256C416 344 344 416 256 416C194 416 140 380 114 328&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M408 120V196H332&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M104 392V316H180&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;On demand&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Run the benchmarks in any environment; or add a schedule&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;/section&gt;
+
+  &lt;!-- ============ PART 4: THE BENCHMARK GATE (ZOOM-IN) ============ --&gt;
+  &lt;section class=&quot;scene&quot; data-scene=&quot;4&quot; data-dur=&quot;13500&quot;&gt;
+    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 4&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;The benchmark gate, step by step&lt;/div&gt;&lt;/div&gt;
     &lt;svg class=&quot;wires&quot; viewBox=&quot;0 0 1280 720&quot;&gt;
       &lt;path id=&quot;z1&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 322 300 L 346 300&quot; data-t=&quot;2200&quot;/&gt;
       &lt;path id=&quot;z2&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 628 300 L 652 300&quot; data-t=&quot;4600&quot;/&gt;
@@ -1029,44 +1097,76 @@ Use the Genie Agents management APIs to move agent configuration between environ
     &lt;/div&gt;
   &lt;/section&gt;
 
-  &lt;!-- ============ PART 3: PROMOTE TO PROD ============ --&gt;
-  &lt;section class=&quot;scene&quot; data-scene=&quot;3&quot; data-dur=&quot;11500&quot;&gt;
-    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 3&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;Promote to prod, then check it on prod data&lt;/div&gt;&lt;/div&gt;
+  &lt;!-- ============ PART 5: COMPONENTS (what runs each step) ============ --&gt;
+  &lt;section class=&quot;scene&quot; data-scene=&quot;5&quot; data-dur=&quot;14000&quot;&gt;
+    &lt;div class=&quot;stitle rev&quot; data-t=&quot;0&quot;&gt;&lt;div class=&quot;k&quot;&gt;Part 5&lt;/div&gt;&lt;div class=&quot;h&quot;&gt;What it is built with, and what runs each step&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;zone gh rev&quot; data-t=&quot;0&quot; style=&quot;left:40px;top:160px;width:1200px;height:168px&quot;&gt;&lt;span class=&quot;zl&quot;&gt;GitHub&lt;/span&gt;&lt;span class=&quot;zn&quot;&gt;repository, Actions, environments&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;zone dbx rev&quot; data-t=&quot;0&quot; style=&quot;left:40px;top:404px;width:1200px;height:206px&quot;&gt;&lt;span class=&quot;zl&quot;&gt;Databricks workspace&lt;/span&gt;&lt;span class=&quot;zn&quot;&gt;one per environment, or one shared&lt;/span&gt;&lt;/div&gt;
     &lt;svg class=&quot;wires&quot; viewBox=&quot;0 0 1280 720&quot;&gt;
-      &lt;path id=&quot;c1&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 230 306 L 262 306&quot; data-t=&quot;900&quot;/&gt;
-      &lt;path id=&quot;c2&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 452 306 L 484 306&quot; data-t=&quot;2400&quot;/&gt;
-      &lt;path id=&quot;c3&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 674 306 L 706 306&quot; data-t=&quot;4000&quot;/&gt;
-      &lt;path id=&quot;c4&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 896 306 L 928 306&quot; data-t=&quot;5400&quot;/&gt;
-      &lt;path id=&quot;c5&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 1084 476 L 1084 364&quot; data-t=&quot;7200&quot;/&gt;
-      &lt;text class=&quot;wlabel&quot; x=&quot;1096&quot; y=&quot;430&quot; data-t=&quot;7300&quot;&gt;any time&lt;/text&gt;
-      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;2700&quot;&gt;&lt;animateMotion dur=&quot;1.0s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#c2&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
-      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;7500&quot;&gt;&lt;animateMotion dur=&quot;1.4s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#c5&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
+      &lt;path id=&quot;k1&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 272 246 L 306 246&quot; data-t=&quot;1500&quot;/&gt;
+      &lt;path id=&quot;k2&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 506 246 L 540 246&quot; data-t=&quot;3000&quot;/&gt;
+      &lt;path id=&quot;k3&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 740 246 L 774 246&quot; data-t=&quot;4500&quot;/&gt;
+      &lt;path id=&quot;k4&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 830 300 C 830 380, 640 370, 640 448&quot; data-t=&quot;6200&quot;/&gt;
+      &lt;path id=&quot;k5&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 540 510 L 506 510&quot; data-t=&quot;6900&quot;/&gt;
+      &lt;path id=&quot;k6&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 306 510 L 272 510&quot; data-t=&quot;7200&quot;/&gt;
+      &lt;path id=&quot;k7&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 918 300 L 918 448&quot; data-t=&quot;8500&quot;/&gt;
+      &lt;path id=&quot;k8&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 774 510 L 740 510&quot; data-t=&quot;9300&quot;/&gt;
+      &lt;path id=&quot;k9&quot; class=&quot;wire hot&quot; pathLength=&quot;1&quot; d=&quot;M 974 510 L 1008 510&quot; data-t=&quot;11000&quot;/&gt;
+      &lt;path id=&quot;k10&quot; class=&quot;wire&quot; pathLength=&quot;1&quot; d=&quot;M 962 448 C 962 380, 1108 380, 1108 300&quot; data-t=&quot;11300&quot;/&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;684&quot; y=&quot;384&quot; text-anchor=&quot;middle&quot; data-t=&quot;6200&quot;&gt;bundle deploy&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;926&quot; y=&quot;384&quot; data-t=&quot;8500&quot;&gt;bundle run&lt;/text&gt;
+      &lt;text class=&quot;wlabel&quot; x=&quot;1060&quot; y=&quot;372&quot; data-t=&quot;11300&quot;&gt;report&lt;/text&gt;
+      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;6300&quot;&gt;&lt;animateMotion dur=&quot;1.4s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#k4&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
+      &lt;circle class=&quot;pulse&quot; r=&quot;5&quot; data-t=&quot;8600&quot;&gt;&lt;animateMotion dur=&quot;1.2s&quot; repeatCount=&quot;indefinite&quot; begin=&quot;indefinite&quot;&gt;&lt;mpath href=&quot;#k7&quot;/&gt;&lt;/animateMotion&gt;&lt;/circle&gt;
     &lt;/svg&gt;
-    &lt;div class=&quot;node ok rev&quot; data-t=&quot;300&quot; style=&quot;left:40px;top:248px;width:190px;height:116px&quot;&gt;
-      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;96&quot; y=&quot;56&quot; width=&quot;320&quot; height=&quot;400&quot; rx=&quot;32&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M150 170L190 210L262 138&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;160&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M160 300L220 360M220 300L160 360&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;318&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Staging gate passed&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;The only way into prod&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;node db rev&quot; data-t=&quot;1000&quot; style=&quot;left:262px;top:248px;width:190px;height:116px&quot;&gt;
-      &lt;span class=&quot;badge&quot;&gt;main only&lt;/span&gt;
-      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M112 48H320L400 128V440C400 454 390 464 376 464H112C98 464 88 454 88 440V72C88 58 98 48 112 48Z&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M320 48V128H400Z&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;200&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;262&quot; width=&quot;160&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;324&quot; width=&quot;200&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;rect x=&quot;144&quot; y=&quot;386&quot; width=&quot;120&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Plan&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;prod environment, optional approval&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;node db rev&quot; data-t=&quot;2500&quot; style=&quot;left:484px;top:248px;width:190px;height:116px&quot;&gt;
-      &lt;span class=&quot;badge on&quot;&gt;protected&lt;/span&gt;
+
+    &lt;div class=&quot;node ext cmp rev&quot; data-t=&quot;300&quot; style=&quot;left:72px;top:196px;width:200px;height:104px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;1 trigger&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M160 112V400&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;36&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M352 176C352 272 160 256 160 344&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;36&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;112&quot; r=&quot;52&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;circle cx=&quot;352&quot; cy=&quot;160&quot; r=&quot;52&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;circle cx=&quot;160&quot; cy=&quot;400&quot; r=&quot;52&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Git repository&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Agent, benchmarks and workflows as code&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node ext cmp rev&quot; data-t=&quot;1600&quot; style=&quot;left:306px;top:196px;width:200px;height:104px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;2 test&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;176&quot; y=&quot;176&quot; width=&quot;160&quot; height=&quot;160&quot; rx=&quot;24&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;path d=&quot;M96 256C96 168 168 96 256 96C318 96 372 132 398 184&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M416 256C416 344 344 416 256 416C194 416 140 380 114 328&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M408 120V196H332&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M104 392V316H180&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;GitHub Actions&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Runs the workflows and &lt;code&gt;pytest&lt;/code&gt; on a runner&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node ext cmp rev&quot; data-t=&quot;3100&quot; style=&quot;left:540px;top:196px;width:200px;height:104px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;3 sign in&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;path d=&quot;M256 48L432 112V248C432 352 360 428 256 464C152 428 80 352 80 248V112Z&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M180 256L236 312L340 200&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Environments&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;dev, staging, prod: settings, main only, optional approval&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node db cmp rev&quot; data-t=&quot;4600&quot; style=&quot;left:774px;top:196px;width:200px;height:104px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;4 plan, deploy&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;48&quot; y=&quot;88&quot; width=&quot;416&quot; height=&quot;336&quot; rx=&quot;32&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;rect x=&quot;48&quot; y=&quot;88&quot; width=&quot;416&quot; height=&quot;64&quot; rx=&quot;32&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;rect x=&quot;48&quot; y=&quot;120&quot; width=&quot;416&quot; height=&quot;32&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;path d=&quot;M128 224L192 280L128 336&quot; stroke=&quot;#fff&quot; stroke-width=&quot;32&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;rect x=&quot;224&quot; y=&quot;320&quot; width=&quot;144&quot; height=&quot;32&quot; rx=&quot;16&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Databricks CLI&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Declarative Automation Bundles: plan, deploy&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node ext cmp rev&quot; data-t=&quot;11400&quot; style=&quot;left:1008px;top:196px;width:200px;height:104px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;7 decide&lt;/span&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;96&quot; y=&quot;56&quot; width=&quot;320&quot; height=&quot;400&quot; rx=&quot;32&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;path d=&quot;M150 170L190 210L262 138&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;160&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M160 300L220 360M220 300L160 360&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;rect x=&quot;290&quot; y=&quot;318&quot; width=&quot;80&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;#fff&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Workflow result&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Required check blocks the merge; a failed job stops the release&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+
+    &lt;div class=&quot;chip rev&quot; data-t=&quot;3300&quot; style=&quot;left:72px;top:344px&quot;&gt;&lt;span class=&quot;ki&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;circle cx=&quot;176&quot; cy=&quot;256&quot; r=&quot;112&quot; fill=&quot;#FABFBA&quot;/&gt;&lt;circle cx=&quot;176&quot; cy=&quot;256&quot; r=&quot;44&quot; fill=&quot;#fff&quot;/&gt;&lt;path d=&quot;M280 256H448M400 256V328M448 256V312&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;40&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/span&gt;GitHub OIDC token, then the environment&#x27;s &lt;b&gt;service principal&lt;/b&gt;: no stored secret&lt;/div&gt;
+
+    &lt;div class=&quot;node db cmp rev&quot; data-t=&quot;7300&quot; style=&quot;left:72px;top:448px;width:200px;height:124px&quot;&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path d=&quot;M255.38 185.263L194.172 220.632V291.368L255.38 326.737L316.588 291.368V220.632L255.38 185.263Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M384.434 181.579H454.86L419.462 120.421L384.434 181.579Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M384.434 330.79L419.831 391.947L455.229 330.79H384.434Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M219.98 466H290.407L255.009 404.842L219.98 466Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M55.5312 330.79L90.9288 391.947L126.326 330.79H55.5312Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M55.5312 181.579H125.958L90.5601 120.421L55.5312 181.579Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M219.98 46L255.378 107.158L290.776 46H219.98Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path d=&quot;M322.487 58.1582L281.559 128.895L352.354 169.79L393.282 99.0529L322.487 58.1582Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M460.392 215.105H378.535V296.895H460.392V215.105Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M352.354 342.579L281.559 383.474L322.487 454.211L393.282 413.316L352.354 342.579Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M158.038 342.579L117.109 413.316L187.905 454.211L228.833 383.474L158.038 342.579Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M131.857 215.105H50V296.895H131.857V215.105Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;path d=&quot;M187.905 58.1582L117.109 99.0529L158.038 169.79L228.833 128.895L187.905 58.1582Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Unity Catalog&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;One catalog per environment; grants to each service principal&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node db cmp rev&quot; data-t=&quot;7000&quot; style=&quot;left:306px;top:448px;width:200px;height:124px&quot;&gt;
+      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
+&lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M152 448L448 448V272L152 272C103.399 272 64 311.399 64 360C64 408.601 103.399 448 152 448ZM152 400C174.091 400 192 382.091 192 360C192 337.909 174.091 320 152 320C129.909 320 112 337.909 112 360C112 382.091 129.909 400 152 400Z&quot; fill=&quot;#FF5F46&quot;/&gt;
+&lt;path fill-rule=&quot;evenodd&quot; clip-rule=&quot;evenodd&quot; d=&quot;M360 240C408.601 240 448 200.601 448 152C448 103.399 408.601 64 360 64L64 64V240L360 240ZM360 192C382.091 192 400 174.091 400 152C400 129.909 382.091 112 360 112C337.909 112 320 129.909 320 152C320 174.091 337.909 192 360 192Z&quot; fill=&quot;#FABFBA&quot;/&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;SQL warehouse&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Serverless; runs the SQL Genie writes&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node hero cmp rev&quot; data-t=&quot;6400&quot; style=&quot;left:540px;top:448px;width:200px;height:124px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;5 serve&lt;/span&gt;
       &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
 &lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
 &lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
 &lt;path d=&quot;M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z&quot; fill=&quot;#FF5F46&quot;/&gt;
-&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Deploy the plan&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;prevent_destroy keeps the prod agent&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;node hero rev&quot; data-t=&quot;4100&quot; style=&quot;left:706px;top:248px;width:190px;height:116px&quot;&gt;
-      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
-&lt;path d=&quot;M209.385 409.061C192.063 409.061 178.02 426.494 178.02 448H323.502C323.502 426.494 309.46 409.061 292.138 409.061H209.385Z&quot; fill=&quot;#FF5F46&quot;/&gt;
-&lt;path d=&quot;M459.812 206.815C428.864 256.533 382.402 324.948 361.655 342.503C340.909 360.058 310.141 391.703 238.824 391.703C188.862 391.703 145.885 359.614 126.81 313.595C126.811 313.648 126.811 313.703 126.812 313.756C124.109 307.041 117.538 302.298 109.855 302.297C99.7606 302.297 91.5767 310.481 91.5767 320.576C91.5769 322.945 92.0279 325.113 92.8485 327.047C97.2392 337.39 108.92 337.83 108.92 370.096C108.92 374.793 108.92 366.343 108.92 370.096C78.5784 370.096 53.9815 345.498 53.9809 315.157C53.9809 284.815 78.5781 260.218 108.92 260.218H116.288V260.208H203.559C210.079 260.208 216.337 262.969 220.41 268.059C227.547 276.978 233.017 285.281 237.048 292.133C240.783 298.481 251.969 298.543 255.667 292.173C259.566 285.456 264.744 277.343 271.309 268.619C275.386 263.201 281.863 260.208 288.644 260.208H321.094C368.515 260.208 394.508 237.472 407.78 221.085C414.648 212.606 424.403 206.815 435.315 206.815H459.812Z&quot; fill=&quot;#FABFBA&quot;/&gt;
-&lt;path d=&quot;M246.744 286.125C246.743 224.929 197.938 175.293 137.646 175.064C197.938 174.835 246.744 125.196 246.744 64C246.744 64 246.744 64 246.744 64C246.744 125.338 295.778 175.063 356.263 175.063C295.778 175.063 246.744 224.787 246.744 286.125Z&quot; fill=&quot;#FF5F46&quot;/&gt;
-&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Prod agent&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Business users ask in plain language&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;node db rev&quot; data-t=&quot;5500&quot; style=&quot;left:928px;top:248px;width:312px;height:116px&quot;&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Genie Agent&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Deployed with 20 benchmarks; in prod, first as a candidate&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node db cmp rev&quot; data-t=&quot;8700&quot; style=&quot;left:774px;top:448px;width:200px;height:124px&quot;&gt;&lt;span class=&quot;sb&quot;&gt;6 gate&lt;/span&gt;
       &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;&gt;
 &lt;path d=&quot;M220.408 401.342L362.785 257.242L220.408 113.143L220.408 56L299.582 56L299.582 136.544L314.387 142.792L370.291 85.8379L426.713 143.32L370.807 200.274L376.941 215.356H456.002V296.644H376.941L370.807 311.726L426.713 368.68L370.291 426.162L314.385 369.208L299.582 375.456L299.582 456H220.408L220.408 401.342Z&quot; fill=&quot;#FABFBA&quot;/&gt;
 &lt;path d=&quot;M156.584 100.984V100.722L308.78 256.001L156.584 411.281V411.004L141.711 426.159L85.2895 368.676L141.196 311.722L135.061 296.641H56V215.352H135.061L141.196 200.271L85.2895 143.317L141.711 85.8345L156.584 100.984Z&quot; fill=&quot;#FF5F46&quot;/&gt;
-&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Check on prod data&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Same benchmarks after the deployment; emails the team if they fail&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
-    &lt;div class=&quot;node ext rev&quot; data-t=&quot;7100&quot; style=&quot;left:928px;top:476px;width:312px;height:108px&quot;&gt;
-      &lt;div class=&quot;ico&quot;&gt;&lt;svg viewBox=&quot;0 0 512 512&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;176&quot; y=&quot;176&quot; width=&quot;160&quot; height=&quot;160&quot; rx=&quot;24&quot; fill=&quot;#FF5F46&quot;/&gt;&lt;path d=&quot;M96 256C96 168 168 96 256 96C318 96 372 132 398 184&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M416 256C416 344 344 416 256 416C194 416 140 380 114 328&quot; stroke=&quot;#FABFBA&quot; stroke-width=&quot;34&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;path d=&quot;M408 120V196H332&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;path d=&quot;M104 392V316H180&quot; stroke=&quot;#FF5F46&quot; stroke-width=&quot;30&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;On demand&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Run the benchmarks in dev, staging or prod; or add a schedule&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Lakeflow Job&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Serverless task: benchmark API (Beta), accuracy above 80%&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
+    &lt;div class=&quot;node bad cmp rev&quot; data-t=&quot;11100&quot; style=&quot;left:1008px;top:448px;width:200px;height:124px&quot;&gt;
+      &lt;div class=&quot;ico mail&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot;&gt;&lt;rect x=&quot;3&quot; y=&quot;5&quot; width=&quot;18&quot; height=&quot;14&quot; rx=&quot;2&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;&lt;path d=&quot;M4 7l8 6 8-6&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/svg&gt;&lt;/div&gt;&lt;div&gt;&lt;div class=&quot;name&quot;&gt;Email on failure&lt;/div&gt;&lt;div class=&quot;desc&quot;&gt;Job notification with each failing question&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;/section&gt;
 
   &lt;div class=&quot;cap&quot;&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;txt&quot; id=&quot;cap&quot;&gt;&lt;/div&gt;&lt;/div&gt;
@@ -1075,30 +1175,39 @@ Use the Genie Agents management APIs to move agent configuration between environ
 
 &lt;script&gt;
 const CAPS = {
-  0: [[0, &#x27;Every change goes &lt;b&gt;dev, then staging, then prod&lt;/b&gt;, and reaches prod only when the benchmarks pass&#x27;]],
+  0: [[0, &#x27;Every change goes &lt;b&gt;dev, then a release candidate on prod data, then prod&lt;/b&gt;; staging is optional&#x27;]],
   1: [[0, &#x27;A pull request changes the agent: instructions, example SQL or &lt;b&gt;benchmarks&lt;/b&gt;&#x27;],
       [900, &#x27;Unit tests run first&#x27;],
       [2000, &#x27;The bundle deploys &lt;b&gt;the agent and its 20 benchmarks&lt;/b&gt; to dev&#x27;],
       [3600, &#x27;The &lt;b&gt;benchmark gate&lt;/b&gt; runs every question on dev data&#x27;],
       [5200, &#x27;&lt;b&gt;Above 80%&lt;/b&gt;: the required check passes and the pull request can merge&#x27;],
       [6800, &#x27;Otherwise the reasons are printed, &lt;b&gt;the team is emailed&lt;/b&gt;, and the merge is blocked&#x27;]],
-  2: [[0, &#x27;Merging to main starts the &lt;b&gt;release&lt;/b&gt;&#x27;],
+  2: [[0, &#x27;&lt;b&gt;Optional&lt;/b&gt;, off by default: with staging on, merging to main deploys to staging first&#x27;],
       [900, &#x27;First a &lt;b&gt;plan&lt;/b&gt;: what the deployment will change, kept for review&#x27;],
       [2400, &#x27;Then the deployment applies &lt;b&gt;exactly that plan&lt;/b&gt; to staging&#x27;],
       [4000, &#x27;The gate runs every benchmark on &lt;b&gt;staging data&lt;/b&gt;&#x27;],
       [5600, &#x27;&lt;b&gt;Above 80%&lt;/b&gt;: the prod job starts&#x27;],
       [7200, &#x27;Otherwise the &lt;b&gt;pipeline stops&lt;/b&gt;: reasons printed, team emailed, prod untouched&#x27;]],
-  3: [[0, &#x27;Inside the gate: the benchmarks come &lt;b&gt;from Git&lt;/b&gt;, with the agent&#x27;],
+  3: [[0, &#x27;After the merge, and before any user sees the change, it is tested &lt;b&gt;on prod data&lt;/b&gt;&#x27;],
+      [900, &#x27;Deploy it as a &lt;b&gt;release candidate&lt;/b&gt;: a second agent on prod data that only owners can open&#x27;],
+      [2400, &#x27;The &lt;b&gt;benchmark gate&lt;/b&gt; runs every question on the candidate&#x27;],
+      [4000, &#x27;&lt;b&gt;Above 80%&lt;/b&gt;: update the &lt;b&gt;prod agent in place&lt;/b&gt;, so users keep the same agent, link and history&#x27;],
+      [5600, &#x27;Users ask the prod agent; the same benchmarks are &lt;b&gt;re-checked&lt;/b&gt; after the update&#x27;],
+      [7200, &#x27;&lt;b&gt;80% or less&lt;/b&gt;: the prod agent is &lt;b&gt;never touched&lt;/b&gt;; the team is emailed and the candidate stays for debugging&#x27;],
+      [8800, &#x27;And &lt;b&gt;on demand&lt;/b&gt; at any time, or on a schedule if you add one&#x27;]],
+  4: [[0, &#x27;Inside the gate: the benchmarks come &lt;b&gt;from Git&lt;/b&gt;, with the agent&#x27;],
       [2200, &#x27;The gate job starts an &lt;b&gt;eval run&lt;/b&gt;: Genie answers every question&#x27;],
       [4600, &#x27;Accuracy is &lt;b&gt;correct answers divided by benchmarks&lt;/b&gt;&#x27;],
       [6500, &#x27;A real failing run: &lt;b&gt;16 of 20 is 80%&lt;/b&gt;, which is not above 80%&#x27;],
       [8000, &#x27;The report lists &lt;b&gt;each failing question and its reason&lt;/b&gt;, in CI and in the email&#x27;]],
-  4: [[0, &#x27;Prod is reached &lt;b&gt;only after the staging gate passed&lt;/b&gt;&#x27;],
-      [900, &#x27;Plan in the prod environment, &lt;b&gt;limited to main&lt;/b&gt;, with optional approval&#x27;],
-      [2400, &#x27;Deploy the plan; &lt;b&gt;prevent_destroy&lt;/b&gt; stops anything that would delete the prod agent&#x27;],
-      [4000, &#x27;Business users ask the &lt;b&gt;prod agent&lt;/b&gt;&#x27;],
-      [5400, &#x27;The same benchmarks then run on &lt;b&gt;prod data&lt;/b&gt;&#x27;],
-      [7100, &#x27;And &lt;b&gt;on demand&lt;/b&gt; at any time, or on a schedule if you add one&#x27;]]
+  5: [[0, &#x27;The components: &lt;b&gt;GitHub&lt;/b&gt; runs the pipeline, &lt;b&gt;Databricks&lt;/b&gt; runs the agent and the gate&#x27;],
+      [300, &#x27;&lt;b&gt;1&lt;/b&gt; A pull request or a merge in the &lt;b&gt;Git repository&lt;/b&gt; starts a workflow&#x27;],
+      [1500, &#x27;&lt;b&gt;2&lt;/b&gt; &lt;b&gt;GitHub Actions&lt;/b&gt; runs the workflow and the unit tests on a runner&#x27;],
+      [3000, &#x27;&lt;b&gt;3&lt;/b&gt; The &lt;b&gt;environment&lt;/b&gt; signs in to Databricks with OIDC as its own &lt;b&gt;service principal&lt;/b&gt;&#x27;],
+      [4500, &#x27;&lt;b&gt;4&lt;/b&gt; The &lt;b&gt;Databricks CLI&lt;/b&gt; plans and deploys the bundle&#x27;],
+      [6200, &#x27;&lt;b&gt;5&lt;/b&gt; The &lt;b&gt;Genie Agent&lt;/b&gt; is deployed; its SQL runs on the &lt;b&gt;warehouse&lt;/b&gt; over &lt;b&gt;Unity Catalog&lt;/b&gt; tables&#x27;],
+      [8500, &#x27;&lt;b&gt;6&lt;/b&gt; A serverless &lt;b&gt;Lakeflow Job&lt;/b&gt; runs the benchmarks on the agent and checks accuracy&#x27;],
+      [11000, &#x27;&lt;b&gt;7&lt;/b&gt; On failure the job &lt;b&gt;emails the team&lt;/b&gt;, and the &lt;b&gt;workflow fails&lt;/b&gt;: the merge is blocked or the release stops&#x27;]]
 };
 const scenes = [...document.querySelectorAll(&#x27;.scene&#x27;)];
 const capEl = document.getElementById(&#x27;cap&#x27;);
@@ -1224,7 +1333,7 @@ else show(first, q.has(&#x27;static&#x27;));
 &lt;/body&gt;
 &lt;/html&gt;
 "></iframe></div>
-<p class="anim-cap">It plays through the pull request, the release to staging, the benchmark gate and the promotion to prod; click a tab to open a part. Code, setup and the same diagram as a GIF: <a href="https://github.com/koritadenada/genie-agents-ci-cd">genie-agents-ci-cd</a>.</p>
+<p class="anim-cap">It plays through the pull request, the optional staging step, the release candidate on prod data and the promotion to prod, the benchmark gate, and the components that run each step; click a tab to open a part. Code, setup and the same diagram as a GIF: <a href="https://github.com/koritadenada/genie-agents-ci-cd">genie-agents-ci-cd</a>.</p>
 <h3>6.5 One front door across agents: Genie One</h3>
 <p>For organisations with many Genie Agents, <a href="https://docs.databricks.com/aws/en/genie-one/">Genie One</a> is the conversational entry point: it searches the available Genie Agents for one relevant to the question, and otherwise searches the data assets the user can access, citing its sources. Answers always run as the asking user, so Unity Catalog permissions, row filters and column masks apply.</p>
 <p>Keep agents few, focused and well described, and use domains and certification so Genie One routes well; the documentation notes that many overlapping agents reduce routing accuracy. To coordinate agents in code with custom routing, use the <a href="https://docs.databricks.com/aws/en/agents/custom-agents/agent-bricks-cli">Agent Bricks CLI</a>. The Agent Bricks Supervisor Agent is now a <a href="https://docs.databricks.com/aws/en/agents/legacy">legacy offering</a> and is not recommended for new systems.</p>

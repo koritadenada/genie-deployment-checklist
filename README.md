@@ -9,4 +9,5 @@ published with GitHub Pages: **https://koritadenada.github.io/genie-deployment-c
 - `genie-deployment-guide.html`: the full deployment guide, downloadable from the checklist's
   **Get Genie Deployment document** button.
 - CI/CD for Genie Agents lives in its own repository, ready to copy: [koritadenada/genie-agents-ci-cd](https://github.com/koritadenada/genie-agents-ci-cd)
-  (dev, staging and prod, deployed benchmarks, and a benchmark gate that only promotes to prod above 80% accuracy).
+  (dev, a release candidate tested on prod data, then prod, with staging optional; deployed benchmarks; and a benchmark
+  gate that only promotes to prod above 80% accuracy).
